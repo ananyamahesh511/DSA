@@ -14,28 +14,27 @@
  * }
  */
 class Solution {
-    void util(TreeNode root){
-        if(root == null) return;
+    boolean isLeaf(TreeNode root){
+        if(root.left == null && root.right == null) return true;
 
-        if(root.left != null && root.right != null){
-            TreeNode temp = root.left;
-            root.left = root.right;
-            root.right = temp;
+        return false;
+    }
+
+    void util(TreeNode root){
+        if(root == null || isLeaf(root)){
+            return;
         }
-        else if(root.left == null && root.right != null){
-            root.left = root.right;
-            root.right = null;
-        }else if(root.right == null && root.left != null){
-            root.right = root.left;
-            root.left = null;
-        }
+
+        TreeNode temp = root.left;
+        root.left = root.right;
+        root.right = temp;
 
         util(root.left);
         util(root.right);
     }
+    
     public TreeNode invertTree(TreeNode root) {
         util(root);
-
         return root;
     }
 }

@@ -1,33 +1,34 @@
 class Solution {
-    int LB(int[] nums, int n, int target){
-        int ans = n;
-        int low = 0;
-        int high = n-1;
+    int util(int[] nums, int t){
+        int l = 0;
+        int h = nums.length - 1;
+        int ans = nums.length;
 
-        while(low <= high){
-            int mid = (low + high) / 2;
+        while(l <= h){
+            int m = (l + h) / 2;
 
-            if(nums[mid] >= target){
-                ans = mid;
-                high = mid - 1;
+            if(nums[m] >= t){
+                ans = m;
+                h = m - 1;
             }else{
-                low = mid + 1;
+                l = m + 1;
             }
         }
 
         return ans;
     }
+
     public int[] searchRange(int[] nums, int target) {
         int n = nums.length;
 
-        int start = LB(nums, n, target);
+        int start = util(nums, target);
 
         if(start == n || nums[start] != target){
             return new int[]{-1, -1};
         }
 
-        int end = LB(nums, n, target+1) - 1;
+        int end = util(nums, target+1) - 1;
 
-        return new int[]{start, end};
+        return new int[] {start, end};
     }
 }

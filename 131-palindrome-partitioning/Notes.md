@@ -1,1 +1,1 @@
-<h2>palindrome-partitioning Notes</h2><hr>[ Time taken: 28m 41s ]
+<h2>palindrome-partitioning Notes</h2><hr>[ Time taken: 24m 28s ]

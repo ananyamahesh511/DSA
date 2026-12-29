@@ -1,1 +1,1 @@
-<h2>validate-binary-search-tree Notes</h2><hr>[ Time taken: 44m 50s ]
+<h2>validate-binary-search-tree Notes</h2><hr>[ Time taken: 37m 50s ]
